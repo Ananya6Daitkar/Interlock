@@ -1,0 +1,11 @@
+23 December 2026 — browser-observed live verification (manual QA notes, not independently signed)
+Published Interlock v6; public access; durable state online.
+Live URL: https://interlock-ai-lab.bronzyvine1024.chatgpt.site
+Scenario: Duplicate customer resolution, three autonomous policy agents.
+Baseline: Order A 2/1, Order B 1/1, 3 commits, 1 rule violation.
+Protected: Order A 1/1, Order B 1/1, 2 commits, 0 violations. Scope order; refund blocked this run. The protected winner may change between runs.
+Model evidence: 60/90 unsafe unprotected; 0/30 unsafe guarded; 5.0x safe interleavings versus global lock.
+Observed run durations: baseline 4,377 ms; protected 3,966 ms (one run only, not representative).
+Separate staging service initially configured; start confirmed staging applied an action and intentionally dropped acknowledgement.
+After recover: 2 gateway accepted, 2 delivered, 1 deduplicated retry, 0 invariant violations. Original tool receipt recovered for one delivery.
+No Groq-key run was tested during the initial browser audit; the subsequent live-provider verification is recorded in live-groq-audit.txt. No actual business transactions were made.

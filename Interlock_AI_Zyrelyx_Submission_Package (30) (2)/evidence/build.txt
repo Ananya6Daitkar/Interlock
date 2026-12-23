@@ -1,0 +1,6 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> interlock-ai@0.6.0 build
+> node scripts/build.mjs
+
+Built single-module Worker with embedded web assets.

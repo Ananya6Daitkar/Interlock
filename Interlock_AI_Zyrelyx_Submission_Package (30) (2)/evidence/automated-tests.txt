@@ -1,0 +1,48 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> interlock-ai@0.6.0 test
+> node --test test/*.test.mjs
+
+✔ server compare endpoint executes isolated tool gateways and returns real traces (64.916036ms)
+✔ model mode requires configured secret (1.003274ms)
+✔ temporary Groq connection verifies model access without returning or storing the key (29.510176ms)
+✔ invalid, cross-site, or provider-rejected connection fails without leaking the key (12.821022ms)
+✔ temporary LLM run uses the supplied key only for provider calls and emits real gateway evidence (13.05599ms)
+✔ provider connection failure returns a safe error without reflecting a credential (1.629073ms)
+✔ public LLM use requires the visitor key; a server secret never funds public calls (0.798865ms)
+✔ external read-only catalog becomes a validated scenario; no outgoing write (1.955263ms)
+✔ independent HTTP clients enforce scoped credentials and exact commit replay (287.132786ms)
+✔ expired agent task can resume after coordinator recreation but old lease is rejected (16.078516ms)
+✔ durable CAS workers reproduce baseline conflict and guard protects independent work (105.639606ms)
+✔ lease expiry survives coordinator recreation; old lease cannot commit and another agent acquires scope (15.430312ms)
+✔ public durable receipt is isolated, non-enumerable, retrievable and expires (61.539809ms)
+✔ atomic durable scoped locks survive compound scenario and independent work (73.473672ms)
+✔ injected interrupted worker expires; another scoped agent safely completes (2812.392202ms)
+✔ catalog origin is stored and reconstructed by the backend, not trusted from a supplied scenario (32.655873ms)
+✔ two conflicting agents: exact 6 interleavings, 4 violations, scoped guard has 2 safe paths (4.700827ms)
+✔ scoped coordination preserves more schedules than global serialization (15.942072ms)
+✔ compound conflict requires both order and SKU scopes (103.422251ms)
+✔ independent orders require no guard (6.261243ms)
+✔ global fallback when no shared metadata exists (0.467545ms)
+✔ independent checker agrees with explorer on every candidate in all reference fixtures (151.873787ms)
+✔ rejects invalid data and unsupported negative effects (0.911826ms)
+✔ all reference and variant scenarios independently verify (147.189276ms)
+✔ feedback is voluntary, receipt-bound, deduplicated and aggregate only (81.929031ms)
+✔ live gateway: stale concurrent reads double-resolve; scoped lock safely resolves both independent orders (40.836376ms)
+✔ all actual reference executions respect selected guards (125.579414ms)
+✔ agent cannot replay or steal another agent lease (1.260345ms)
+✔ agent failure releases lock and does not execute effects (20.112962ms)
+✔ model adapter validates and fails closed on malformed response without making an external call (11.955808ms)
+✔ native tool-call adapter rejects unknown, multiple, or injected arguments (3.530302ms)
+✔ live-scale smoke endpoint supports parallel isolated samples and refuses unbounded strategy (374.895291ms)
+✔ separate authenticated tool: persisted outbox survives gateway and tool restart after lost acknowledgement (485.830435ms)
+✔ public staging API fails closed when service is unconfigured or points to HTTP (1.525272ms)
+✔ bounded streaming JSON rejects oversized and cross-site request bodies before processing (3.36263ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3390.441211

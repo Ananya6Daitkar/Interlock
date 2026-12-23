@@ -1,0 +1,28 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> interlock-ai@0.6.0 benchmark
+> node test/benchmark.mjs
+
+┌─────────┬─────────────────────────────────────────────┬─────────────┬──────────┬────────┬────────┬──────────┬────────────────────────┬──────────┐
+│ (index) │ name                                        │ kind        │ baseline │ unsafe │ serial │ selected │ guard                  │ verified │
+├─────────┼─────────────────────────────────────────────┼─────────────┼──────────┼────────┼────────┼──────────┼────────────────────────┼──────────┤
+│ 0       │ 'Duplicate customer resolution'             │ 'Reference' │ 90       │ 60     │ 6      │ 30       │ 'order'                │ true     │
+│ 1       │ 'Oversold warehouse stock'                  │ 'Reference' │ 90       │ 60     │ 6      │ 30       │ 'sku'                  │ true     │
+│ 2       │ 'Shared purchase budget'                    │ 'Reference' │ 90       │ 60     │ 6      │ 30       │ 'account'              │ true     │
+│ 3       │ 'Cross-tool compound conflict'              │ 'Reference' │ 2520     │ 1680   │ 24     │ 392      │ 'order + sku'          │ true     │
+│ 4       │ 'Independent orders'                        │ 'Reference' │ 90       │ 0      │ 6      │ 90       │ 'No safeguard'         │ true     │
+│ 5       │ 'Undeclared shared scope'                   │ 'Reference' │ 6        │ 4      │ 2      │ 2        │ 'Global serialization' │ true     │
+│ 6       │ 'Duplicate customer resolution · variant 1' │ 'Variant'   │ 90       │ 60     │ 6      │ 30       │ 'order'                │ true     │
+│ 7       │ 'Duplicate customer resolution · variant 2' │ 'Variant'   │ 90       │ 60     │ 6      │ 30       │ 'order'                │ true     │
+│ 8       │ 'Duplicate customer resolution · variant 3' │ 'Variant'   │ 90       │ 60     │ 6      │ 30       │ 'order'                │ true     │
+│ 9       │ 'Oversold warehouse stock · variant 1'      │ 'Variant'   │ 90       │ 60     │ 6      │ 30       │ 'sku'                  │ true     │
+│ 10      │ 'Oversold warehouse stock · variant 2'      │ 'Variant'   │ 90       │ 60     │ 6      │ 30       │ 'sku'                  │ true     │
+│ 11      │ 'Oversold warehouse stock · variant 3'      │ 'Variant'   │ 90       │ 60     │ 6      │ 30       │ 'sku'                  │ true     │
+│ 12      │ 'Shared purchase budget · variant 1'        │ 'Variant'   │ 90       │ 60     │ 6      │ 30       │ 'account'              │ true     │
+│ 13      │ 'Shared purchase budget · variant 2'        │ 'Variant'   │ 90       │ 60     │ 6      │ 30       │ 'account'              │ true     │
+│ 14      │ 'Shared purchase budget · variant 3'        │ 'Variant'   │ 90       │ 60     │ 6      │ 30       │ 'account'              │ true     │
+│ 15      │ 'Cross-tool compound conflict · variant 1'  │ 'Variant'   │ 2520     │ 1680   │ 24     │ 392      │ 'order + sku'          │ true     │
+│ 16      │ 'Cross-tool compound conflict · variant 2'  │ 'Variant'   │ 2520     │ 1680   │ 24     │ 392      │ 'order + sku'          │ true     │
+│ 17      │ 'Cross-tool compound conflict · variant 3'  │ 'Variant'   │ 2520     │ 1680   │ 24     │ 392      │ 'order + sku'          │ true     │
+└─────────┴─────────────────────────────────────────────┴─────────────┴──────────┴────────┴────────┴──────────┴────────────────────────┴──────────┘
+{"cases":18,"verified":18,"rawSchedulesChecked":11256,"baselineViolations":7444}

@@ -1,0 +1,6 @@
+export function initFeedback(){
+ const $=id=>document.getElementById(id),form=$('feedback-form'),message=$('feedback-status');
+ async function load(){try{const r=await fetch('/api/feedback',{cache:'no-store'}),data=await r.json();if(!r.ok)throw Error();$('feedback-total').textContent=data.total;$('feedback-practitioners').textContent=data.practitioner;$('feedback-experienced').textContent=data.experienced;$('feedback-pilot').textContent=data.pilot;}catch{$('feedback-total').textContent='—';}}
+ form.addEventListener('submit',async e=>{e.preventDefault();const submit=$('feedback-submit');submit.disabled=true;message.textContent='Saving response…';try{const data=Object.fromEntries(new FormData(form));const r=await fetch('/api/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({receiptId:data.receiptId.trim(),role:data.role,experience:data.experience,interest:data.interest,consent:data.consent==='on'})});const body=await r.json();if(!r.ok)throw Error(body.error);message.textContent='Thank you. Your anonymous response was recorded.';form.reset();await load();}catch(e){message.textContent=e.message;}finally{submit.disabled=false;}});
+ load();return {setReceipt:id=>{$('feedback-receipt').value=id??'';load();}};
+}

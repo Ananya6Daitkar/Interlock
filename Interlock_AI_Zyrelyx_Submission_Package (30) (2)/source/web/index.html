@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interlock AI — Agent Reliability Lab</title>
+<meta name="description" content="Discover, synthesize and independently verify safeguards for concurrent agent workflows.">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="#futures" aria-label="Interlock AI home"><span class="brandmark"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect x="4" y="5" width="19" height="19" rx="5" stroke="currentColor" stroke-width="2.4"/><rect x="13" y="12" width="19" height="19" rx="5" stroke="currentColor" stroke-width="2.4"/><path d="M15 18h6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span><span>Interlock<span class="brand-ai"> AI</span><small>AGENT RELIABILITY</small></span></a>
+  <nav aria-label="Workspace navigation">
+    <p class="nav-label">WORKSPACE</p>
+    <button class="nav-link active" data-page="futures"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M12 4v16M6 9h3m6 0h3M6 14h3m6 0h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>Two futures</button>
+    <button class="nav-link" data-page="demo"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="m10 8 6 4-6 4V8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>Guided walkthrough</button>
+    <button class="nav-link" data-page="lab"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 12h5l3-7 4 14 3-7h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Conflict lab</button>
+    <button class="nav-link" data-page="benchmark"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19V5m0 14h16M9 16v-5m5 5V8m5 8V4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>Benchmark</button>
+    <button class="nav-link" data-page="editor"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="m9 6-6 6 6 6m6-12 6 6-6 6M14 4l-4 16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Scenario editor</button>
+    <button class="nav-link" data-page="architecture"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="8" y="3" width="8" height="6" rx="1" stroke="currentColor" stroke-width="1.7"/><rect x="3" y="15" width="7" height="6" rx="1" stroke="currentColor" stroke-width="1.7"/><rect x="14" y="15" width="7" height="6" rx="1" stroke="currentColor" stroke-width="1.7"/><path d="M12 9v3H6.5v3M12 12h5.5v3" stroke="currentColor" stroke-width="1.7"/></svg></span>Architecture</button>
+<button class="nav-link" data-page="developer"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Developer API</button>
+<button class="nav-link" data-page="research"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM8 10h8m-8 4h8m-8 3h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Research &amp; evidence</button>
+<button class="nav-link" data-page="pitch"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="m9 8 6 3-6 3V8ZM8 21h8" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>Judge presentation</button>
+    <button class="nav-link" data-page="feedback"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 4h16v12H9l-5 4V4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>Feedback &amp; validation</button>
+  </nav>
+  <div class="sidebar-footer"><span class="status-dot"></span><div><b>Sandbox mode</b><small>Bounded simulation · No production writes</small></div></div>
+</aside>
+<main class="main">
+ <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <strong id="crumb">Two futures</strong></div><div class="top-meta"><span class="status-dot"></span> <span>Engine online</span><span class="version">v0.6.0</span></div></header>
+ <div class="content">
+  <section id="page-futures" class="page active" aria-labelledby="futures-heading">
+    <div class="future-shell">
+      <header class="future-hero">
+        <div class="future-title"><span class="future-brand"><span class="signal-dot"></span> INTERLOCK / TWO FUTURES</span><h1 id="futures-heading">Intelligence is not enough.</h1><p>Same agents. Same objectives. Two radically different outcomes.</p></div>
+        <div class="future-hero-actions"><button class="future-outline" id="future-groq-toggle" aria-expanded="false" aria-controls="future-groq-panel" hidden>Connect Groq</button><button class="future-outline" id="future-tour">Explore guided walkthrough</button><span id="runtime-health" class="runtime-health" role="status">Connecting to gateway…</span></div>
+      </header>
+      <section id="future-groq-panel" class="groq-panel" aria-labelledby="groq-panel-heading" hidden>
+        <div class="groq-panel-head"><div><h2 id="groq-panel-heading">Connect Groq</h2><p>Enable language-model decisions for your own sandbox session. Each model run uses your Groq quota.</p></div><button class="future-outline" id="future-groq-cancel" type="button">Close</button></div>
+        <form id="future-groq-form" autocomplete="off">
+          <label for="future-groq-key">Groq API key</label>
+          <div class="groq-key-row"><input id="future-groq-key" type="password" autocomplete="off" spellcheck="false" autocapitalize="off" maxlength="512" placeholder="Paste your Groq key" required><button class="future-primary" id="future-groq-submit" type="submit">Verify &amp; connect</button></div>
+          <p class="groq-privacy">Your key is sent to the Interlock backend and Groq over HTTPS. It stays in this tab's memory only, is cleared when you disconnect or leave the page, and is never included in saved evidence. Model runs use your Groq quota.</p>
+          <a class="groq-link" href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">Manage keys on Groq</a>
+          <div id="future-groq-message" class="groq-message" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+      <div class="future-controls">
+        <div class="future-field"><label for="future-scenario">Mission scenario</label><select id="future-scenario"></select></div>
+        <div class="future-field"><label for="future-mode">Agent reasoning</label><select id="future-mode" aria-describedby="future-groq-state"><option value="policy">Autonomous policy agents</option><option value="llm" disabled>Groq LLM (not configured)</option></select><small id="future-groq-state" class="groq-state">Policy agents work without an API key.</small></div>
+        <button class="future-outline" id="future-add">Add competing agent</button>
+        <button class="future-primary" id="future-run">Run both futures <span aria-hidden="true">▶</span></button>
+      </div>
+      <div class="future-tools" aria-label="Advanced demo controls">
+        <button class="future-outline" id="future-catalog">Load external catalog</button>
+        <label class="future-chaos"><input type="checkbox" id="future-chaos"> Inject worker interruption</label>
+        <button class="future-outline" id="future-recover-toggle" aria-expanded="false">Recover run receipt</button>
+        <span id="future-storage" class="future-storage">Checking storage…</span>
+      </div>
+      <div id="future-catalog-note" class="future-note" hidden></div>
+      <form class="future-recovery" id="future-recovery" hidden><label for="future-receipt-id">24-hour receipt code</label><div><input id="future-receipt-id" type="text" maxlength="36" placeholder="Paste the receipt code" autocomplete="off" required><button class="future-primary" type="submit" id="future-recover">Recover</button></div><p class="future-note">A receipt code is an access capability; share it only with intended viewers. Use fictional data only.</p></form>
+            <div id="future-error" class="future-error" role="alert" hidden></div>
+      <div class="future-rule"><div><span>SHARED OBJECTIVE</span><strong id="future-rule-title">Customer resolution</strong></div><p id="future-rule-desc"></p><span id="future-agent-count" class="future-tag">3 agents</span></div>
+      <div class="world-divider"><div class="world-title without"><span class="world-indicator"></span> <div><strong>WITHOUT INTERLOCK</strong><small>Independent decisions</small></div></div><div class="world-center"><div class="world-core">↔</div></div><div class="world-title with"><span class="world-indicator"></span> <div><strong>WITH INTERLOCK</strong><small>Verified coordination</small></div></div></div>
+      <div class="worlds">
+        <section class="world unprotected" id="world-base" aria-label="Uncoordinated agent execution"></section>
+        <section class="world protected" id="world-guard" aria-label="Coordinated agent execution"></section>
+      </div>
+      <div class="future-playback"><div class="future-player"><button class="future-outline player-control" id="future-prev" aria-label="Previous execution event" disabled>−</button><button class="future-outline player-control" id="future-play" disabled>Play</button><button class="future-outline player-control" id="future-next" aria-label="Next execution event" disabled>+</button><button class="future-outline player-control" id="future-reset" disabled>Reset</button></div><div class="future-track"><div id="future-progress"></div></div><span id="future-step" class="future-step">Ready to execute</span></div>
+      <div class="future-summary" id="future-summary" aria-live="polite"><div class="future-summary-icon">◎</div><div><strong>Trigger the conflict.</strong><p>Both worlds execute independently on the server, using the same synthetic resource state. Watch their recorded tool calls unfold together.</p></div></div>
+      <div class="future-bottom-grid">
+        <section class="future-inspector" id="future-inspector"><h2>Inspect an agent</h2><p>Select an agent in either world to review its tool, decision and observed resource state.</p></section>
+        <section class="future-events"><div class="future-section-head"><h2>Execution timeline</h2><span id="future-event-count">No events yet</span></div><div id="future-timeline"><p>Actual server events will appear after a run.</p></div></section>
+      </div>
+      <section class="future-proof" id="future-proof" hidden></section>
+      <footer class="future-footer"><div><strong>Autonomy without coordination is chaos.</strong><p>Interlock makes collective intelligence possible.</p></div><span>Isolated sandbox · real tool-state changes · replayed server events</span></footer>
+    </div>
+  </section>
+  <section id="page-demo" class="page" aria-labelledby="demo-heading" hidden>
+    <header class="demo-hero">
+      <div class="hero-copy"><div class="hero-tag"><span class="hero-dot"></span> INTERLOCK AI</div><h1 id="demo-heading">When AI agents work together,<br class="hero-break"> who keeps them safe?</h1><p>See a real modeled conflict unfold, discover the exact safeguard that prevents it, and verify the result yourself.</p>
+        <div class="hero-actions"><button class="hero-primary" id="hero-start">Start live demo <span aria-hidden="true">▶</span></button><button class="hero-secondary" id="hero-lab">Open technical lab</button></div>
+      </div>
+      <div class="hero-illustration" aria-hidden="true">
+        <div class="hero-orbit hero-orbit-a"></div><div class="hero-orbit hero-orbit-b"></div>
+        <div class="hero-connection left"></div><div class="hero-connection right"></div>
+        <div class="hero-node hero-node-left"><span class="hero-node-dot"></span><span>Refund</span></div>
+        <div class="hero-core"><div class="hero-core-mark"><svg viewBox="0 0 36 36" fill="none"><rect x="4" y="5" width="19" height="19" rx="5" stroke="currentColor" stroke-width="2.4"/><rect x="13" y="12" width="19" height="19" rx="5" stroke="currentColor" stroke-width="2.4"/><path d="M15 18h6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></div><strong>Interlock</strong><small>Coordination</small></div>
+        <div class="hero-node hero-node-right"><span class="hero-node-dot"></span><span>Shipping</span></div>
+        <div class="hero-caption"><span class="mini-shield">✓</span> One shared business rule</div>
+      </div>
+    </header>
+    <div class="demo-layout" id="guided-experience">
+      <section class="demo-stage" aria-labelledby="demo-scenario">
+        <div class="stage-top"><div><h2 id="demo-scenario">The double-resolution problem</h2><p>One customer order. Two independent agents. One rule.</p></div><span class="sim-label"><span></span> SIMULATED WORKFLOW</span></div>
+        <div class="demo-progress" id="demo-progress" aria-label="Demo progress"></div>
+        <div class="business-rule"><div class="rule-icon" aria-hidden="true">✓</div><div><span>BUSINESS RULE</span><strong>Refund <em>or</em> replacement — never both for the same order.</strong></div></div>
+        <div class="flow-visual" aria-label="Simulated agents and resource states">
+          <div class="flow-agents" id="demo-agents"></div>
+          <div class="flow-connectors" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="flow-gate" id="demo-gate"></div>
+          <div class="flow-split" aria-hidden="true"><span></span><span></span></div>
+          <div class="flow-orders" id="demo-orders"></div>
+        </div>
+        <div class="demo-stage-footer"><span id="demo-step-label">Ready to simulate</span><div class="playback-track" aria-hidden="true"><div id="demo-playback"></div></div><button class="button compact demo-advance" id="demo-advance" hidden>Finish replay</button></div>
+      </section>
+      <aside class="demo-insight" aria-labelledby="demo-insight-heading">
+        <div class="insight-top"><span id="demo-stage-tag" class="insight-tag">DISCOVER</span><span class="demo-live"><span></span> Live engine</span></div>
+        <div class="insight-content" aria-live="polite"><h2 id="demo-insight-heading">Both agents think they are right.</h2><p id="demo-insight-text"></p><div id="demo-insight-details"></div></div>
+        <div class="insight-actions"><button class="button primary demo-action" id="demo-action">Run without Interlock</button><button class="button subtle demo-reset" id="demo-reset">Restart</button></div>
+        <div class="event-feed"><div class="event-feed-title"><strong>Execution log</strong><span id="demo-log-count">0 events</span></div><div id="demo-log" aria-live="off"></div></div>
+      </aside>
+    </div>
+    <section class="demo-evidence" id="demo-evidence" hidden></section>
+    <div class="demo-bottom"><span>All results are calculated live for the declared model. No production transactions are executed.</span><button class="text-link" id="demo-architecture">How the engine works</button></div>
+  </section>
+  <section id="page-lab" class="page" aria-labelledby="lab-heading" hidden>
+    <div class="heading"><div><div class="eyebrow">MULTI-AGENT RELIABILITY</div><h1 id="lab-heading">Conflict lab</h1><p>Challenge the safeguards. Inspect the exact counterexample that rules out an unsafe coordination policy.</p></div><button class="button primary" id="run-btn">Run synthesis <span class="play" aria-hidden="true">▶</span></button></div>
+    <section class="scenario-bar panel">
+      <div class="scenario-field"><label for="scenario-select">Scenario</label><select id="scenario-select"></select><p id="scenario-desc"></p></div>
+      <div class="scenario-meta"><span id="agent-count">4 agents</span><span id="rule-count">5 invariants</span><span id="run-status" class="pill neutral" role="status">Ready</span></div>
+    </section>
+    <div id="lab-alert" class="alert" role="alert" hidden></div>
+    <div class="metrics" id="metrics"></div>
+    <div class="section-heading"><div><h2>Execution comparison</h2><p>Inspect an unsafe witness and a safe interleaving at each operation boundary.</p></div><div class="trace-controls"><button class="button compact" id="back-step" aria-label="Previous execution step">−</button><span id="step-label" class="tabular">Step 8 / 8</span><button class="button compact" id="next-step" aria-label="Next execution step">+</button><button class="button subtle" id="play-trace">Replay</button></div></div>
+    <div class="comparison">
+      <section class="panel trace-panel"><div class="panel-head"><div><span class="kicker danger">BASELINE</span><h3>Unprotected execution</h3></div><span class="pill danger-bg" id="baseline-chip">Conflict</span></div><div id="baseline-trace"></div><div class="state-area" id="baseline-state"></div></section>
+      <section class="panel trace-panel"><div class="panel-head"><div><span class="kicker success">SYNTHESIZED SAFEGUARD</span><h3 id="guard-title">Interlock execution</h3></div><span class="pill success-bg" id="guard-chip">Verified</span></div><div id="guard-trace"></div><div class="state-area" id="guard-state"></div></section>
+    </div>
+    <section class="panel synthesis-panel">
+      <div class="panel-head"><div><h2>Safeguard synthesis</h2><p>Candidate scopes are derived from declared tool tags. Interlock exhaustively tests each candidate and independently verifies the selected rule.</p></div><button class="button subtle" id="export-btn">Export evidence</button></div>
+      <div id="guard-details" class="guard-detail"></div><div id="candidates"></div>
+      <div class="candidate-explorer" id="candidate-explorer" hidden aria-live="polite"></div>
+    </section>
+    <div class="footnote">Verification is exhaustive for the declared model, not a guarantee for arbitrary external systems. Schedule counts measure permitted interleavings, not production speed.</div>
+  </section>
+  <section id="page-benchmark" class="page" aria-labelledby="benchmark-heading" hidden>
+    <div class="heading"><div><div class="eyebrow">REPRODUCIBLE EVALUATION</div><h1 id="benchmark-heading">Benchmark</h1><p>Execute every reference scenario and parameter-shifted variant against all three coordination strategies.</p></div><button class="button primary" id="benchmark-run">Run benchmark</button></div>
+    <div id="benchmark-metrics" class="metrics"></div>
+    <section class="panel synthesis-panel"><div class="panel-head"><div><h2>Bounded verification results</h2><p>Counts are generated from the engine on this device, not prerecorded metrics.</p></div><button class="button subtle" id="benchmark-export" disabled>Export JSON</button></div><div id="benchmark-results" class="empty">Run the benchmark to evaluate 18 modeled scenarios and variants.</div></section>
+    <section class="panel details-panel"><h2>Evaluation protocol</h2><div class="protocol-grid"><div><h3>Unprotected</h3><p>Every agent reads its own snapshot. Both approved operations can commit even if the combined effects exceed a limit.</p></div><div><h3>Global serialization</h3><p>Only one full read-to-commit transaction at once. Safe but needlessly restricts unrelated agents.</p></div><div><h3>Interlock</h3><p>Enumerates scoped locking templates and maximizes admissible schedules among verified-safe candidates. The independent checker replays raw interleavings.</p></div></div><p class="footnote">Variants are separately synthesized and checked; they do not establish generalization to an unmodeled production workload.</p></section>
+  </section>
+  <section id="page-editor" class="page" aria-labelledby="editor-heading" hidden>
+    <div class="heading"><div><div class="eyebrow">BRING YOUR OWN WORKFLOW</div><h1 id="editor-heading">Scenario editor</h1><p>Define business invariants and tool effects. The engine will infer the smallest high-concurrency safeguard from supported scope templates.</p></div><button class="button primary" id="editor-run">Validate & analyze</button></div>
+    <div class="editor-grid"><section class="panel editor-panel"><div class="panel-head"><div><h2>Scenario JSON</h2><p>Load a sample or edit the scenario directly.</p></div><select aria-label="Load sample" id="editor-sample"></select></div><textarea id="scenario-json" spellcheck="false" aria-label="Scenario JSON editor"></textarea><div id="editor-error" role="alert" class="alert" hidden></div></section>
+    <section class="panel details-panel"><h2>Supported contract</h2><h3>Rules</h3><p>A named resource with a non-negative initial value and maximum allowed value. Every modeled action must declare positive integer effects on known resources.</p><h3>Agents</h3><p>2–4 independent two-step workflows: read a snapshot, then commit approved effects. Each agent declares tool name and resource tags.</p><h3>Candidate scopes</h3><p>Shared tag keys become possible coordination scopes. If no usable scope exists, the engine explicitly falls back to global serialization.</p><h3>Proof boundary</h3><p>Up to eight invariants and four scope dimensions. Unsupported operations and invalid JSON are rejected.</p><button class="button subtle" id="reset-editor">Reset sample</button></section></div>
+  </section>
+  <section id="page-architecture" class="page" aria-labelledby="architecture-heading" hidden>
+    <div class="heading"><div><div class="eyebrow">SYSTEM DESIGN</div><h1 id="architecture-heading">Architecture</h1><p>An autonomous bounded search pipeline with a separate deterministic checker.</p></div></div>
+    <section class="panel details-panel"><div class="architecture-flow" id="arch-flow"></div><h2>Runtime contract</h2><div class="protocol-grid"><div><h3>Planner</h3><p>Extract the declared agent effects, limits and overlapping resource tags. Derive candidate coordination guards.</p></div><div><h3>Search agent</h3><p>Explore all enabled execution schedules. Preserve counterexample traces and evaluate each candidate for safety and concurrency.</p></div><div><h3>Independent verifier</h3><p>Enumerate unconstrained operation schedules independently, replay under the selected guard and cross-check counts.</p></div></div></section>
+    <section class="panel details-panel"><h2>Scope &amp; next steps</h2><p>This build includes a server-side isolated tool gateway, concurrent policy agents, an optional Groq model adapter, and independent bounded verification. The sandbox performs real state changes, but does not write to production tools. Durable database-backed CAS state and expiring agent leases support bounded interrupted-worker recovery. The external DummyJSON catalog supplies live test inventory reads; authenticated production tool contracts and general workflow resumption remain future milestones.</p><p class="footnote">The engine's guarantees apply only to validated monotonic-resource fixtures and modeled two-step agents.</p></section>
+  </section>
+  <section id="page-developer" class="page" aria-labelledby="developer-heading" hidden>
+    <div class="heading"><div><div class="eyebrow">INDEPENDENT AGENT CLIENTS</div><h1 id="developer-heading">Developer API</h1><p>Three independently authenticated clients. One guarded transaction boundary. Real durable sandbox writes, not prerecorded animation.</p></div></div>
+    <section class="panel details-panel"><div class="panel-head"><div><h2>Live orchestration &amp; recovery</h2><p>Run concurrent order agents or interrupt one mid-transaction and recover its task safely.</p></div><div class="client-actions"><button id="client-run" class="button primary">Run independent agents</button><button id="client-fault" class="button subtle">Inject interruption &amp; recover</button></div></div>
+      <p id="client-status" role="status" class="footnote">Ready · no API key required for policy clients.</p><div id="client-metrics" class="metrics"></div><div id="client-trace" class="client-trace" role="log" aria-live="polite"></div>
+    </section>
+    <section class="panel details-panel staging-panel"><div class="panel-head"><div><h2>Independent tool delivery</h2><p>Guarded commits enter a durable outbox. A separate authenticated synthetic order service applies each accepted operation once.</p></div><div class="client-actions"><button id="stage-start" class="button primary" disabled>Apply &amp; lose acknowledgement</button><button id="stage-resume" class="button subtle" disabled>Recover pending deliveries</button></div></div><div class="stage-flow"><div><strong>Interlock</strong><small>Atomic commit + outbox</small></div><span aria-hidden="true">→</span><div><strong>Authenticated HTTP</strong><small>Stable delivery ID</small></div><span aria-hidden="true">→</span><div><strong>Private staging tool</strong><small>Separate durable ledger</small></div></div><p id="stage-status" role="status" class="footnote">Checking staging configuration…</p><div class="metrics" id="stage-metrics"></div><div id="stage-outbox" aria-live="polite"></div><p class="footnote">The local integration test restarted both the gateway and independent tool after an injected acknowledgement loss, then verified exactly two ledger records. No genuine business transactions are performed. Hosting connectivity is confirmed only when the tool responds successfully.</p></section>
+    <section class="panel details-panel"><div class="panel-head"><div><h2>Integrate your own agent</h2><p>Download the JavaScript SDK and connect from Node 22+ using this site's origin.</p></div><a class="button subtle" href="./sdk.js" download="sdk.js">Download SDK</a></div>
+    <pre class="client-code"><code>import { interlockClient } from './sdk.js';
+const api = interlockClient('YOUR_INTERLOCK_ORIGIN');
+const workspace = await api.createWorkspace('double-resolution');
+// Distribute each agent only its own capability.
+const agent = api.agentClient(workspace.agents[0]);
+const snapshot = await agent.read();
+await agent.decide(snapshot.lease, snapshot.allowed ? 'execute' : 'decline');
+const result = await agent.commit(snapshot.lease);</code></pre>
+    <div class="protocol-grid"><div><h3>Capability isolation</h3><p>Each credential is hashed at rest; it authorizes only one agent or read-only controller. No arbitrary tools or URLs.</p></div><div><h3>Recovery &amp; replay</h3><p>New attempt after expiry; previous lease is fenced. Repeating a completed commit returns the original receipt.</p></div><div><h3>Model tool requests</h3><p>Optional Groq mode requests one declared function and validates its arguments. The gateway alone writes state.</p></div></div>
+    </section>
+    <section class="panel details-panel"><div class="panel-head"><div><h2>Measured local execution</h2><p id="runtime-benchmark-note">Loading reproducible benchmark…</p></div><a class="button subtle" href="./runtime-benchmark.json" download>Export measured JSON</a></div><div class="table-wrap"><table class="data-table"><thead><tr><th>Strategy</th><th>Concurrent runs</th><th>Runs</th><th>Violating runs</th><th>p95 (ms)</th><th>Runs/sec</th></tr></thead><tbody id="runtime-benchmark-body"></tbody></table></div><p class="footnote">Global serialization and Interlock preserve invariants; the unprotected baseline deliberately synchronizes stale reads. These are local SQLite measurements, not hosted D1 or production capacity. Reproduce with npm run benchmark:runtime.</p></section>
+    <section class="panel details-panel"><div class="panel-head"><div><h2>Live deployment smoke test</h2><p>Send four simultaneous isolated requests per strategy to this deployment (12 total). No model key needed.</p></div><div class="client-actions"><button id="smoke-run" class="button primary">Run 12 live samples</button><button id="smoke-export" class="button subtle" disabled>Export live evidence</button></div></div><p id="smoke-status" role="status" class="footnote">Ready · measures browser-to-deployment round trip, not capacity or a production SLA.</p><div class="table-wrap"><table class="data-table"><thead><tr><th>Strategy</th><th>Completed</th><th>Violating runs</th><th>Aborted agents</th><th>Median RTT (ms)</th><th>Max RTT (ms)</th></tr></thead><tbody id="smoke-results"></tbody></table></div><p class="footnote">Only 4 samples per strategy: a deployment smoke test, not a statistically meaningful p95, production load test or security certification. Baseline conflicts are deliberately reproduced in isolated test state.</p></section>
+    <section class="panel details-panel"><h2>Deployment boundary</h2><p>Use this API to validate bounded shared-resource conflicts in synthetic workspaces. Tokens expire in 24 hours. The prototype does not provide arbitrary external business writes, customer tenancy, a production SLA, or audited disaster recovery.</p></section>
+  </section>
+  <section id="page-pitch" class="page" aria-labelledby="pitch-heading" hidden>
+    <div class="heading"><div><h1 id="pitch-heading">Judge presentation</h1><p>A concise, interactive pitch. Use the controls or arrow keys to navigate.</p></div><a class="button subtle" href="./submission.md" download>Download pitch &amp; submission copy</a></div>
+    <div class="pitch-stage" id="pitch-stage" aria-live="polite"></div><div class="pitch-controls"><button class="button subtle" id="pitch-prev">Previous</button><div id="pitch-indicator" class="pitch-indicator" role="status"></div><button class="button primary" id="pitch-next">Next</button></div>
+    <section class="panel details-panel"><h2>Live demonstration</h2><div class="client-actions"><button class="button primary" id="pitch-live">Run both futures</button><button class="button subtle" id="pitch-dev">Show developer recovery</button><button class="button subtle" id="pitch-bench">Open benchmark</button></div><p class="footnote">Presentation figures are measured on the constructed sandbox. Run the animations and live server experiments for judges rather than presenting a simulation as production evidence.</p></section>
+  </section>
+  <section id="page-feedback" class="page" aria-labelledby="feedback-heading" hidden>
+    <div class="heading"><div><h1 id="feedback-heading">Feedback &amp; validation</h1><p>Help validate the problem and integration approach after completing a demo. No personal information requested.</p></div></div>
+    <div class="metrics"><article class="metric"><label>Responses</label><strong id="feedback-total">—</strong></article><article class="metric"><label>Builder / operator responses</label><strong id="feedback-practitioners">—</strong></article><article class="metric"><label>Experienced conflicts</label><strong id="feedback-experienced">—</strong></article><article class="metric"><label>Would pilot</label><strong id="feedback-pilot">—</strong></article></div>
+    <p class="footnote">Self-selected responses per completed receipt in the last 30 days; not verified unique people, customers, or revenue. Experience and pilot counts refer to builder/operator responses.</p>
+    <section class="panel details-panel"><h2>After-demo survey</h2><form class="feedback-form" id="feedback-form">
+      <label for="feedback-receipt">Demo recovery code</label><input type="text" id="feedback-receipt" name="receiptId" maxlength="36" placeholder="24-hour recovery code from Two Futures" required autocomplete="off"/>
+      <label for="feedback-role">Which best describes you?</label><select id="feedback-role" name="role" required><option value="">Select</option><option value="builder">Agent / software builder</option><option value="operator">Operations / workflow owner</option><option value="researcher">Researcher / student</option><option value="judge">Judge / mentor</option><option value="other">Other</option></select>
+      <label for="feedback-experience">Have shared-state conflicts or duplicate actions affected your work?</label><select id="feedback-experience" name="experience" required><option value="">Select</option><option value="experienced">Yes</option><option value="not-yet">Not yet</option><option value="unsure">Not sure</option></select>
+      <label for="feedback-interest">Would you test Interlock in a non-production workflow?</label><select id="feedback-interest" name="interest" required><option value="">Select</option><option value="pilot">Yes, I would pilot it</option><option value="maybe">Maybe, after more evidence</option><option value="not-now">Not now</option></select>
+      <label class="feedback-consent"><input type="checkbox" name="consent" required/> I voluntarily agree to aggregate my answers for product validation. One response per demo receipt; anonymous choices retained for up to 30 days (pruned on subsequent submissions).</label><button type="submit" id="feedback-submit" class="button primary">Submit anonymous feedback</button><p id="feedback-status" role="status"></p>
+    </form></section>
+    <section class="panel details-panel"><h2>Commercial hypothesis</h2><div class="protocol-grid"><div><h3>First users</h3><p>Developers and workflow owners deploying order, inventory or procurement agents with shared resource limits.</p></div><div><h3>Adoption path</h3><p>Test in shadow mode, declare effect contracts, evaluate conflict traces, then integrate in authenticated staging.</p></div><div><h3>Business model</h3><p>Usage-based developer gateway with enterprise governance options. Pricing, demand, and ROI are unvalidated hypotheses.</p></div></div></section>
+  </section>
+  <section id="page-research" class="page" aria-labelledby="research-heading" hidden>
+    <header class="page-heading"><div><h1 id="research-heading">Research &amp; evidence</h1><p>Why multi-agent reliability needs explicit coordination, and where Interlock fits.</p></div></header>
+    <div class="research-intro"><h2>Individually valid. Collectively unsafe.</h2><p>Independent agents can make valid decisions from stale state, then collectively exceed a business limit. Interlock generates a scoped coordination rule, checks it against the bounded model, and enforces it on isolated transactional state.</p></div>
+    <h2 class="research-h">Problem validation</h2>
+    <div class="research-grid"><article><h3>Concurrency is an agent problem</h3><p>A 2026 PMLR position paper identifies shared-state races, stale reads and lost updates in multi-agent systems.</p><a href="https://proceedings.mlr.press/v306/yang26dy.html" target="_blank" rel="noopener">Read the paper</a></article><article><h3>Tool calls need transactions</h3><p>CoAgent studies agent concurrency across code, operations and document systems using transactional repair.</p><a href="https://arxiv.org/abs/2606.15376" target="_blank" rel="noopener">Read the preprint</a></article><article><h3>Stale stock is operationally relevant</h3><p>Shopify's inventory API uses compare-and-swap to reject an update if its starting quantity is stale.</p><a href="https://shopify.dev/docs/api/admin-graphql/latest/mutations/inventorySetQuantities" target="_blank" rel="noopener">Read Shopify API docs</a></article><article><h3>Retries must be safe</h3><p>Temporal documents how idempotency keys prevent repeated external effects when activities retry.</p><a href="https://docs.temporal.io/activity-definition" target="_blank" rel="noopener">Read Temporal docs</a></article></div>
+    <h2 class="research-h">Competitive landscape</h2>
+    <div class="table-wrap"><table class="data-table"><thead><tr><th>Comparator</th><th>Documented strength</th><th>Interlock's focus</th></tr></thead><tbody><tr><td><a href="https://microsoft.github.io/autogen/stable/user-guide/core-user-guide/design-patterns/group-chat.html" target="_blank" rel="noopener">AutoGen</a></td><td>Agent message patterns and group-chat orchestration</td><td>Shared-resource commit boundary</td></tr><tr><td><a href="https://docs.langchain.com/oss/python/langgraph/persistence" target="_blank" rel="noopener">LangGraph</a></td><td>Persistent graph checkpoints and memory</td><td>Scope synthesis and independent invariant checking</td></tr><tr><td><a href="https://docs.temporal.io/durable-execution" target="_blank" rel="noopener">Temporal</a></td><td>Durable workflow history, recovery and retries</td><td>Which declared tool scopes can safely run concurrently</td></tr><tr><td><a href="https://arxiv.org/abs/2606.15376" target="_blank" rel="noopener">CoAgent</a></td><td>Transactional repair and speculative writes</td><td>Verified scoped locks before writes; numerical commit checks</td></tr><tr><td><a href="https://shopify.dev/docs/api/admin-graphql/latest/mutations/inventorySetQuantities" target="_blank" rel="noopener">Shopify CAS</a></td><td>Domain-specific stale inventory protection</td><td>Declared, bounded cross-tool invariants</td></tr></tbody></table></div><p class="research-note">These are complementary alternatives, not claims that competing systems lack particular features. No first-of-kind or empirical superiority claim.</p>
+    <h2 class="research-h">Three differentiators</h2><div class="research-grid three"><article><h3>Synthesize and verify</h3><p>Candidate scope search plus independent exhaustive replay before guarded execution.</p></article><article><h3>Keep safe work concurrent</h3><p>Scoped, expiring leases and atomic version-checked commits; fall back to global locking if needed.</p></article><article><h3>Inspect the evidence</h3><p>Real server event replay, crash injection, receipts and a bounded schedule checker.</p></article></div>
+    <h2 class="research-h">Aligned with Zyrelyx</h2><div class="research-grid"><article><h3>35% · Engineering</h3><p>Verifier, durable CAS, scoped capabilities, model tool calls, retry fencing, idempotent commits and measured execution.</p></article><article><h3>25% · Innovation</h3><p>Verified scope selection tied to an observable paired execution.</p></article><article><h3>25% · Utility</h3><p>Order, inventory, budget and cross-tool scenarios with explicit limits; downloadable integration SDK.</p></article><article><h3>15% · Demo clarity</h3><p>Two Futures, guided demo, benchmark, scenario challenges and receipts.</p></article></div>
+    <p class="research-note"><a href="https://zyrelyx-global-ai-hackathon.devpost.com/" target="_blank" rel="noopener">Official judging rubric</a> · 18 constructed cases and 11,256 modeled schedules; measured local execution and independent client recovery in Developer API.  this is not production throughput or a judge score. All business effects remain test-state mutations. Live model decisions require a visitor key. Desk research, not customer interviews.</p>
+  </section>
+ </div>
+</main>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

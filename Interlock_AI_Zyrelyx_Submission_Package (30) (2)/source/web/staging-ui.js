@@ -1,0 +1,16 @@
+export function initStagingDemo(){
+ const $=id=>document.getElementById(id),start=$('stage-start'),resume=$('stage-resume'),status=$('stage-status'),out=$('stage-outbox'),metrics=$('stage-metrics');let controller=null,busy=false;
+ function render(report){out.replaceChildren();metrics.replaceChildren();for(const [label,value] of [['Accepted by gateway',report.accepted],['Delivered to tool',report.outbox.filter(x=>x.status==='delivered').length],['Deduplicated retries',report.outbox.filter(x=>x.replayed).length],['Invariant violations',report.violations.length]]){const el=document.createElement('article');el.className='metric';const l=document.createElement('label'),v=document.createElement('strong');l.textContent=label;v.textContent=value;el.append(l,v);metrics.append(el);}
+  for(const item of report.outbox){const node=document.createElement('div');node.className='stage-item';const name=document.createElement('strong');name.textContent=item.tool;const brief=document.createElement('span');brief.textContent=item.resource+' · '+item.attempts+' dispatch attempt(s)';const val=document.createElement('b');val.className=item.status==='delivered'?'success':'stage-pending';val.textContent=item.status==='delivered'?(item.replayed?'Original receipt recovered':'Delivered'):(item.lastResult??'Pending dispatch');node.append(name,brief,val);out.append(node);}
+  resume.disabled=busy||!controller||!report.outbox.some(x=>x.status==='pending'&&x.attempts<8);
+ }
+ async function post(path,body){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const data=await r.json();if(!r.ok)throw Error(data.error??'Staging request failed.');return data;}
+ async function run(recover){busy=true;start.disabled=resume.disabled=true;status.textContent=recover?'Re-opening the durable outbox and replaying pending operations…':'Creating guarded order transactions and contacting the independent service…';
+  try{const data=await post(recover?'/api/staging/resume':'/api/staging/start',recover?{controller}:{});if(!recover)controller=data.controller;busy=false;render(data.report);
+   if(!recover)status.textContent=data.injected==='ack-lost'?'Staging tool applied the action; acknowledgement intentionally dropped. Recover to prove deduplication.':'No confirmed acknowledgement. Retry pending operations to test the tool connection.';
+   else status.textContent=data.report.outbox.every(x=>x.status==='delivered')?'All accepted actions delivered. The original tool receipt was reused for duplicate delivery.':'Some operations remain pending. Retry with the same delivery IDs.';
+  }catch(e){status.textContent=e.message;busy=false;resume.disabled=!controller;}finally{start.disabled=false;}
+ }
+ start.addEventListener('click',()=>run(false));resume.addEventListener('click',()=>run(true));
+ fetch('/api/staging/status',{cache:'no-store'}).then(r=>r.json()).then(data=>{start.disabled=!data.configured;status.textContent=data.configured?'Independent synthetic tool configured. Trigger a new staging run.':'Staging service not configured in this environment. See local restart-test evidence.';}).catch(()=>{status.textContent='Staging status unavailable.';});
+}

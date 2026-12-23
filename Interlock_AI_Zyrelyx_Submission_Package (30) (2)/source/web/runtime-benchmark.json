@@ -1,0 +1,97 @@
+{
+  "boundary": "Actual local SQLite file-backed executions of the same three-agent order scenario, with 20 ms synthetic policy decision delay; no live LLM or hosted load test",
+  "node": "v24.24.0",
+  "runsPerRow": 12,
+  "rows": [
+    {
+      "strategy": "Stale-read baseline",
+      "concurrency": 1,
+      "runs": 12,
+      "violatingRuns": 12,
+      "accepted": 36,
+      "aborted": 0,
+      "p95Ms": 34.32,
+      "runsPerSec": 32.9
+    },
+    {
+      "strategy": "Stale-read baseline",
+      "concurrency": 4,
+      "runs": 12,
+      "violatingRuns": 12,
+      "accepted": 36,
+      "aborted": 0,
+      "p95Ms": 34.88,
+      "runsPerSec": 122.32
+    },
+    {
+      "strategy": "Stale-read baseline",
+      "concurrency": 12,
+      "runs": 12,
+      "violatingRuns": 12,
+      "accepted": 36,
+      "aborted": 0,
+      "p95Ms": 44.27,
+      "runsPerSec": 265.35
+    },
+    {
+      "strategy": "Global serialization",
+      "concurrency": 1,
+      "runs": 12,
+      "violatingRuns": 0,
+      "accepted": 24,
+      "aborted": 0,
+      "p95Ms": 125.23,
+      "runsPerSec": 8.2
+    },
+    {
+      "strategy": "Global serialization",
+      "concurrency": 4,
+      "runs": 12,
+      "violatingRuns": 0,
+      "accepted": 24,
+      "aborted": 0,
+      "p95Ms": 129.12,
+      "runsPerSec": 31.79
+    },
+    {
+      "strategy": "Global serialization",
+      "concurrency": 12,
+      "runs": 12,
+      "violatingRuns": 0,
+      "accepted": 24,
+      "aborted": 0,
+      "p95Ms": 138.04,
+      "runsPerSec": 86.59
+    },
+    {
+      "strategy": "Interlock scoped",
+      "concurrency": 1,
+      "runs": 12,
+      "violatingRuns": 0,
+      "accepted": 24,
+      "aborted": 0,
+      "p95Ms": 79.9,
+      "runsPerSec": 13.4
+    },
+    {
+      "strategy": "Interlock scoped",
+      "concurrency": 4,
+      "runs": 12,
+      "violatingRuns": 0,
+      "accepted": 24,
+      "aborted": 0,
+      "p95Ms": 92.6,
+      "runsPerSec": 48.03
+    },
+    {
+      "strategy": "Interlock scoped",
+      "concurrency": 12,
+      "runs": 12,
+      "violatingRuns": 0,
+      "accepted": 24,
+      "aborted": 0,
+      "p95Ms": 93.37,
+      "runsPerSec": 127.91
+    }
+  ]
+}
